@@ -1,0 +1,145 @@
+#include <stdio.h>
+int main()
+{
+    int choice;
+    float budget, dailyLimit;
+    float food = 0, travel = 0, shopping = 0, others = 0;
+    float amount, total, balance;
+    printf("       PERSONAL EXPENSE TRACKER      \n");
+    printf("\nEnter Your Monthly Budget: ");
+    scanf("%f", &budget);
+    if (budget <= 0)
+    {
+        printf("Invalid Budget!\n");
+        return 0;
+    }
+    printf("\nYour Monthly Budget is: Rs. %.2f\n", budget);
+    printf("\nEnter Daily Expense Limit: ");
+    scanf("%f", &dailyLimit);
+    if (dailyLimit <= 0)
+    {
+        printf("Invalid Daily Limit!\n");
+        return 0;
+    }
+    printf("Your Daily Expense Limit is: Rs. %.2f\n", dailyLimit);
+    do
+    {
+        printf("\n...................................\n");
+        printf("             MAIN MENU              \n");
+        printf(".....................................\n");
+        printf("1. Add Food Expense\n");
+        printf("2. Add Travel Expense\n");
+        printf("3. Add Shopping Expense\n");
+        printf("4. Add Other Expense\n");
+        printf("5. View Total Expenses\n");
+        printf("6. Check Remaining Balance\n");
+        printf("7. View Complete Expense Report\n");
+        printf("8. Exit Program\n");
+        printf("\nEnter Your Choice: ");
+        scanf("%d", &choice);
+        if (choice >= 1 && choice <= 4)
+        {
+            printf("Enter Expense Amount: Rs. ");
+            scanf("%f", &amount);
+
+            if (amount <= 0)
+            {
+                printf("Invalid Amount!\n");
+                continue;
+            }
+        }
+        switch (choice)
+        {
+            case 1:
+                food = food + amount;
+                printf("Food Expense Added Successfully!\n");
+                printf("Total Food Expense: Rs. %.2f\n", food);
+                break;
+
+            case 2:
+                travel = travel + amount;
+                printf("Travel Expense Added Successfully!\n");
+                printf("Total Travel Expense: Rs. %.2f\n", travel);
+                break;
+
+            case 3:
+                shopping = shopping + amount;
+                printf("Shopping Expense Added Successfully!\n");
+                printf("Total Shopping Expense: Rs. %.2f\n", shopping);
+                break;
+
+            case 4:
+                others = others + amount;
+                printf("Other Expense Added Successfully!\n");
+                printf("Total Other Expense: Rs. %.2f\n", others);
+                break;
+
+            case 5:
+                total = food + travel + shopping + others;
+
+                printf("\n------ TOTAL EXPENSES ------\n");
+                printf("Food Expense     : Rs. %.2f\n", food);
+                printf("Travel Expense   : Rs. %.2f\n", travel);
+                printf("Shopping Expense : Rs. %.2f\n", shopping);
+                printf("Other Expense    : Rs. %.2f\n", others);
+                printf("Total Expense    : Rs. %.2f\n", total);
+                break;
+
+            case 6:
+                total = food + travel + shopping + others;
+                balance = budget - total;
+
+                printf("\n------ REMAINING BALANCE ------\n");
+                printf("Monthly Budget : Rs. %.2f\n", budget);
+                printf("Total Expense  : Rs. %.2f\n", total);
+                printf("Balance        : Rs. %.2f\n", balance);
+
+                if (balance < 0)
+                {
+                    printf("Warning! Your Budget is Exceeded.\n");
+                }
+                else
+                {
+                    printf("You are Within Your Budget.\n");
+                }
+                break;
+
+            case 7:
+                total = food + travel + shopping + others;
+                balance = budget - total;
+
+                printf("\n------ COMPLETE EXPENSE REPORT ------\n");
+                printf("Monthly Budget   : Rs. %.2f\n", budget);
+                printf("Daily Limit      : Rs. %.2f\n", dailyLimit);
+                printf("Food Expense     : Rs. %.2f\n", food);
+                printf("Travel Expense   : Rs. %.2f\n", travel);
+                printf("Shopping Expense : Rs. %.2f\n", shopping);
+                printf("Other Expense    : Rs. %.2f\n", others);
+                printf("Total Expense    : Rs. %.2f\n", total);
+                printf("Remaining Balance: Rs. %.2f\n", balance);
+
+                if (balance < 0)
+                {
+                    printf("Status: Budget Exceeded!\n");
+                }
+                else
+                {
+                    printf("Status: Budget Under Control.\n");
+                }
+
+                printf("--------- REPORT ENDED ---------\n");
+                break;
+
+            case 8:
+                printf("\nThank You for Using Personal Expense Tracker!\n");
+                printf("Have a Nice Day!\n");
+                break;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+
+    } while (choice != 8);
+
+    return 0;
+}
